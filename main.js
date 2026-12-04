@@ -1987,7 +1987,7 @@ class Store {
         if (err)
             throw new Error(err);
         const n = name.trim().replace(/\s+/g, " ");
-        const item = { id: (0, text_1.uid)("i"), type: typeId, name: n, aliases: [], color: "", seed: n, short: "", values: {}, created: Date.now(), ...patch };
+        const item = { id: (0, text_1.uid)("i"), type: typeId, name: n, aliases: [], color: "", seed: `${n}#${Math.random().toString(36).slice(2, 8)}`, short: "", values: {}, created: Date.now(), ...patch };
         this.state.items.push(item);
         this.commit();
         return item;
@@ -2844,7 +2844,6 @@ class ItemsView extends obsidian_1.ItemView {
         const vwrap = vis.createDiv({ cls: "sl-vis" });
         if (type.display === "badge") {
             (0, ui_1.itemVisual)(store, vwrap, it, 28);
-            (0, ui_1.iconButton)(vwrap, "dices", `New badge for ${it.name}`, () => this.randomize(it), "is-ghost sl-mini").setAttr("data-sl-focus", `dice-${it.id}`);
         }
         else {
             const b = vwrap.createEl("button", { cls: "sl-vis-btn", attr: { type: "button", "aria-label": type.display === "tag" ? `Icon and color of ${it.name}` : `Color of ${it.name}`, title: type.display === "tag" ? "Change icon and color" : "Change color", "data-sl-focus": `color-${it.id}` } });
@@ -2886,7 +2885,7 @@ class ItemsView extends obsidian_1.ItemView {
         const nb = tr.createEl("td", { cls: "sl-col-num" }).createEl("button", { cls: "sl-num-btn", text: String(notes), attr: { type: "button", "aria-label": `Linked in ${(0, text_1.plural)(notes, "note")} — show details`, "data-sl-focus": `notes-${it.id}` } });
         nb.addEventListener("click", () => this.toggle(it.id));
         const act = tr.createEl("td", { cls: "sl-col-actions" });
-        (0, ui_1.iconButton)(act, "panel-right", `Details of ${it.name}`, () => this.toggle(it.id), "is-ghost sl-mini").setAttr("data-sl-focus", `open-${it.id}`);
+        (0, ui_1.iconButton)(act, "more-vertical", `Details of ${it.name}`, () => this.toggle(it.id), "is-ghost sl-mini").setAttr("data-sl-focus", `open-${it.id}`);
     }
     toggle(id) {
         this.selected = this.selected === id ? null : id;
@@ -3060,6 +3059,32 @@ class ItemsView extends obsidian_1.ItemView {
     randomize(it) {
         this.store.update(it.id, { seed: `${it.name}#${Math.random().toString(36).slice(2, 8)}` });
     }
+    openBadgeDesign(anchor, it) {
+        const store = this.store;
+        this.plugin.popover.open(anchor.getBoundingClientRect(), (el) => {
+            el.addClass("sl-color-pop");
+            el.createDiv({ cls: "sl-pop-q", text: `Design of ${it.name}` });
+            const grid = el.createDiv({ cls: "sl-badge-design-grid", attr: { role: "radiogroup", "aria-label": "Badge design" } });
+            const candidates = Array.from({ length: 6 }, (_, i) => `${it.name}#${Math.random().toString(36).slice(2, 8)}`);
+            const cur = it.seed || it.name;
+            if (!candidates.includes(cur)) candidates[0] = cur;
+            const { avatarEl } = require("./avatar");
+            for (const seed of candidates) {
+                const b = grid.createEl("button", { cls: `sl-badge-design-opt${seed === cur ? " is-on" : ""}`, attr: { type: "button", role: "radio", "aria-checked": String(seed === cur), "aria-label": "Badge design option" } });
+                avatarEl(b, seed, 40, undefined, "sl-av");
+                b.addEventListener("click", () => {
+                    store.update(it.id, { seed });
+                    this.plugin.popover.close();
+                });
+            }
+            const foot = el.createDiv({ cls: "sl-pop-foot" });
+            const rerollBtn = foot.createEl("button", { cls: "sl-btn is-ghost", text: "Show more", attr: { type: "button" } });
+            rerollBtn.addEventListener("click", () => {
+                this.plugin.popover.close();
+                this.openBadgeDesign(anchor, store.get(it.id) || it);
+            });
+        }, `badge-design:${it.id}`, { label: `Design of ${it.name}` });
+    }
     openColor(anchor, it) {
         const store = this.store;
         const type = store.typeOf(it);
@@ -3119,8 +3144,9 @@ class ItemsView extends obsidian_1.ItemView {
         const vis = head.createDiv({ cls: "sl-drawer-visual" });
         (0, ui_1.itemVisual)(store, vis, it, 64);
         const tools = vis.createDiv({ cls: "sl-tools" });
-        if (type.display === "badge")
-            (0, ui_1.textButton)(tools, "Randomize", () => this.randomize(it), "is-ghost");
+        if (type.display === "badge") {
+            const b = (0, ui_1.textButton)(tools, "Design", () => this.openBadgeDesign(b, it), "is-ghost");
+        }
         else {
             const b = (0, ui_1.textButton)(tools, type.display === "tag" ? "Icon & color" : "Color", () => this.openColor(b, it), "is-ghost");
         }
@@ -4854,6 +4880,7 @@ class NewItemModal extends obsidian_1.Modal {
         const nameLab = fields.createEl("label", { cls: "sl-field", text: "Name" });
         const input = nameLab.createEl("input", { attr: { type: "text", maxlength: "80", placeholder: "e.g. Nadia Kaci", autocomplete: "off" } });
         input.value = this.initial;
+        let previewSeed = `${(this.initial || "?").trim()}#${Math.random().toString(36).slice(2, 8)}`;
         const err = c.createDiv({ cls: "sl-err", attr: { role: "alert" } });
         const foot = c.createDiv({ cls: "sl-modal-footer" });
         foot.createEl("button", { text: "Cancel" }).addEventListener("click", () => this.close());
@@ -4865,7 +4892,7 @@ class NewItemModal extends obsidian_1.Modal {
             if (!t)
                 return;
             if (t.display === "badge")
-                (0, avatar_1.avatarEl)(preview, n, 56, undefined, "sl-av sl-av-lg");
+                (0, avatar_1.avatarEl)(preview, previewSeed, 56, undefined, "sl-av sl-av-lg");
             else {
                 const tile = preview.createDiv({ cls: `sl-tile sl-tile-${t.display}`, text: t.display === "tag" ? "" : (0, text_1.initials)(n) });
                 tile.setCssProps({ "--sl-tile": t.color || (0, text_1.colorFor)(n), width: "56px", height: "56px", "font-size": "16px" });
@@ -4876,7 +4903,7 @@ class NewItemModal extends obsidian_1.Modal {
         const submit = () => {
             err.setText("");
             try {
-                const it = store.create(sel.value, input.value);
+                const it = store.create(sel.value, input.value, { seed: previewSeed });
                 this.close();
                 if (this.onCreated)
                     this.onCreated(it);

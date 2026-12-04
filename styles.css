@@ -838,6 +838,12 @@ span.sl-chip .sl-chip-mono.is-3 { font-size: 0.56em; letter-spacing: 0; }
 .sl-pop button.sl-icon-opt:focus-visible { box-shadow: 0 0 0 2px var(--sl-blue); }
 .sl-icon-opt-ic { display: inline-flex; width: 18px; height: 18px; }
 .sl-icon-opt-ic svg { width: 100%; height: 100%; }
+.sl-badge-design-grid { display: grid; grid-template-columns: repeat(3, 44px); gap: 8px; margin: 8px 0 12px; }
+.sl-pop button.sl-badge-design-opt { width: 44px; height: 44px; min-width: 0; padding: 2px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid transparent; border-radius: 10px; background: transparent; box-shadow: none; cursor: pointer; }
+.sl-pop button.sl-badge-design-opt:hover { border-color: var(--sl-panel-2); background: var(--sl-panel-2); }
+.sl-pop button.sl-badge-design-opt.is-on { border-color: var(--sl-blue); background: color-mix(in srgb, var(--sl-blue) 10%, var(--sl-panel)); }
+.sl-pop button.sl-badge-design-opt:focus-visible { box-shadow: 0 0 0 2px var(--sl-blue); }
+
 .sl-pop.sl-color-pop { width: 300px; }
 
 /* Onboarding: type select with a visible chevron */
