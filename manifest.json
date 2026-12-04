@@ -4,7 +4,7 @@
 	"version": "4.7.0",
 	"minAppVersion": "1.7.2",
 	"description": "Tables of people, projects, accounts and your own item types. Names in your notes become badges and tags, each note shows its linked items, and an item graph maps it all. Local AI via Ollama.",
-	"author": "Martin Burkel",
+	"author": "Sene-Kela",
 	"authorUrl": "https://github.com/SeneKela",
 	"isDesktopOnly": true
 }

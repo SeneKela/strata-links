@@ -291,4 +291,4 @@ A single note can opt out with `strata-links: false` in its properties.
 - **IBM Carbon icons** — © IBM, Apache-2.0, when embedded with the included tool.
 - **Avatars** — generated locally in the spirit of DiceBear's *Shape Face* style.
 
-Made by **Martin Burkel**. Released under the MIT License.
+Made by **Sene-Kela**. Released under the MIT License.
