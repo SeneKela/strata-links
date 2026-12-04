@@ -6,7 +6,7 @@ Strata Links keeps the items you work with in clean tables inside Obsidian. When
 
 Everything runs on your computer. No account, no cloud, no network requests — except to a local AI model, if you choose to turn one on.
 
-> Version 4.7.0 · Obsidian 1.7.2+ · Desktop only · MIT
+> Version 4.7.0 · Obsidian 1.7.2+ · Desktop only · Apache-2.0
 
 ---
 
@@ -288,7 +288,7 @@ A single note can opt out with `strata-links: false` in its properties.
 ## Credits
 
 - **D3** 3.5.6 — © Mike Bostock, BSD-3-Clause. Bundled privately; no global `d3`.
-- **IBM Carbon icons** — © IBM, Apache-2.0, when embedded with the included tool.
+- **IBM Carbon icons** — © IBM, Apache-2.0.
 - **Avatars** — generated locally in the spirit of DiceBear's *Shape Face* style.
 
-Made by **Sene-Kela**. Released under the MIT License.
+Made by **Sene-Kela**. Released under the Apache License 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).

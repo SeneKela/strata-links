@@ -1,7 +1,8 @@
 /*
-Strata Links 4.7.0 — prebuilt bundle (4.3.0 + graph from Strata Graph Test).
+Strata Links 4.7.0 — Copyright 2026 Sene-Kela. Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE).
+Prebuilt bundle (4.3.0 + graph from Strata Graph Test).
 Avatars use the built-in Shape-Face-style generator (`npm run build` bundles DiceBear Shape Face — MIT code, CC0 style).
-Item graph: D3 3.5.6 — Copyright (c) 2010-2015 Michael Bostock, BSD-3-Clause (see LICENSE).
+Item graph: D3 3.5.6 — Copyright (c) 2010-2015 Michael Bostock, BSD-3-Clause (see NOTICE).
 */
 "use strict";
 (function(){

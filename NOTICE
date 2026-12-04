@@ -1,0 +1,15 @@
+Strata Links
+Copyright 2026 Sene-Kela
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product bundles third-party code:
+
+D3 3.5.6 - Copyright (c) 2010-2015, Michael Bostock. BSD-3-Clause.
+The full notice is included at the top of the D3 section in main.js.
+
+DiceBear Shape Face - code MIT, avatar style CC0.
+https://www.dicebear.com
+
+Carbon icons - Copyright IBM Corp., Apache-2.0.
+https://carbondesignsystem.com/elements/icons/library/
