@@ -6,7 +6,7 @@ Strata Links keeps the items you work with in clean tables inside Obsidian. When
 
 Everything runs on your computer. No account, no cloud, no network requests — except to a local AI model, if you choose to turn one on.
 
-> Version 4.7.0 · Obsidian 1.7.2+ · Desktop only · Apache-2.0
+> Version 4.7.1 · Obsidian 1.7.2+ · Desktop only · Apache-2.0
 
 ---
 
@@ -41,7 +41,7 @@ No `[[links]]` to type, no folder of stub notes per person, no text rewritten. Y
 
 ## Install
 
-1. Download `strata-links-4.7.0-install.zip`.
+1. Download `strata-links-4.7.1-install.zip`.
 2. Unzip it into `<your vault>/.obsidian/plugins/` — you should get `plugins/strata-links/main.js`.
 3. In Obsidian, open **Settings → Community plugins**, refresh, and turn on **Strata Links**.
 

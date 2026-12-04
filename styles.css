@@ -82,10 +82,10 @@ span.sl-chip[data-sl-item]:hover, .sl-chip-live:hover { background: var(--sl-blu
 .sl-chip-live:focus-visible, span.sl-chip[role="button"]:focus-visible { outline: 2px solid var(--sl-blue); outline-offset: 1px; }
 
 /* ---------- names in the editor ---------- */
-.sl-m { cursor: pointer; border-radius: 2px; text-underline-offset: 4px; text-decoration-thickness: 2px; }
-.sl-m-item { text-decoration: underline solid var(--sl-blue); text-decoration-thickness: 1px; }
-.sl-m-sug { text-decoration: underline dotted var(--sl-blue); }
-.sl-m-ask { text-decoration: underline dotted var(--sl-amber); background: var(--sl-amber-soft); }
+.sl-m { cursor: pointer; border-radius: 2px; }
+.sl-m-item { border-bottom: 1px solid var(--sl-blue); }
+.sl-m-sug { border-bottom: 1px dotted var(--sl-blue); }
+.sl-m-ask { border-bottom: 1px dotted var(--sl-amber); background: var(--sl-amber-soft); }
 .sl-m:hover { background: var(--sl-blue-soft); }
 
 /* ---------- Linked items bar ---------- */
@@ -320,10 +320,10 @@ span.sl-chip[data-sl-item]:hover, .sl-chip-live:hover { background: var(--sl-blu
 .sl-import-group { margin-top: 12px; border: 1px solid var(--sl-line); border-radius: 10px; padding: 10px 12px; }
 .sl-import-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .sl-import-label { font-weight: 600; font-size: 13px; }
-.sl-import-list { list-style: none; margin: 8px 0 0; padding: 0; max-height: 180px; overflow-y: auto; font-size: 12px; columns: 2 180px; column-gap: 16px; }
-.sl-import-list li { padding: 2px 0; break-inside: avoid; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.sl-import-list { list-style: none; margin: 8px 0 0; padding: 0; max-height: 180px; overflow-y: auto; font-size: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0 16px; }
+.sl-import-list li { padding: 2px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
 .sl-import-list li.is-clash { color: var(--sl-muted); }
-.sl-import-list li.is-clash > span:first-child { text-decoration: line-through; text-decoration-color: var(--sl-faint); }
+.sl-import-list li.is-clash > span:first-child { text-decoration: line-through; color: var(--sl-faint); }
 .sl-badge-warn { display: inline-block; font-size: 10px; font-weight: 600; padding: 0 5px; border-radius: 4px; color: var(--sl-amber); background: var(--sl-amber-soft); }
 .sl-import-warn { margin-top: 12px; padding: 8px 10px; border-radius: 8px; font-size: 12px; color: var(--sl-amber); background: var(--sl-amber-soft); }
 .sl-dis-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 36px; padding: 4px 0; border-top: 1px solid var(--sl-line); }
@@ -523,7 +523,6 @@ span.sl-chip[data-sl-item]:hover, .sl-chip-live:hover { background: var(--sl-blu
 
 /* Table header aligned with cell content (4.3.2): cell = 4px td padding + 1px input border + 8px input padding = 13px */
 .sl-view .sl-table th { padding: 0 13px; vertical-align: middle; text-align: left; line-height: 16px; }
-.sl-view .sl-table th:has(> .sl-th-btn) { padding-left: 8px; padding-right: 8px; }
 .sl-view .sl-table button.sl-th-btn { height: 26px; min-height: 0; margin: 0; padding: 0 5px; justify-content: flex-start; align-items: center; line-height: 16px; border-radius: 5px; font-size: 11px; }
 .sl-view .sl-table th.sl-col-num, .sl-view .sl-table th.sl-col-actions { text-align: center; padding: 0 8px; }
 .sl-view .sl-table th.sl-col-visual { padding: 0; }
@@ -622,7 +621,7 @@ span.sl-chip[data-sl-item]:hover, .sl-chip-live:hover { background: var(--sl-blu
 .sl-modal .modal-content .sl-qa input[type="text"] { padding: 0 10px; }
 .sl-ai-box > summary::after { order: 2; }
 .sl-ai-state { order: 3; }
-.sl-ai-ex { grid-template-columns: minmax(0, max-content) auto minmax(0, 1fr); column-gap: 10px; }
+.sl-ai-ex { grid-template-columns: minmax(0, max-content) auto minmax(0, 1fr); gap: 8px 10px; }
 .sl-modal .modal-content .sl-inline-actions button.sl-btn.is-ghost:first-child { margin-left: -10px; }
 .sl-g2-search, .sl-g2-results, .sl-g2-insp { box-sizing: border-box; width: 280px; }
 
@@ -731,7 +730,7 @@ span.sl-chip[data-sl-item]:hover, .sl-chip-live:hover { background: var(--sl-blu
 .sl-linked2.is-collapsed { background: transparent; border-style: dashed; }
 
 /* =================== 4.5.0 — Names to decide (side panel) =================== */
-.sl-decide2 { padding: 12px !important; }
+.workspace-leaf-content .view-content.sl-decide2 { padding: 12px; }
 .sl-dp-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
 .sl-dp-title { font-weight: 650; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sl-dp-all { margin-top: 8px; }
@@ -760,16 +759,16 @@ span.sl-chip[data-sl-item]:hover, .sl-chip-live:hover { background: var(--sl-blu
 
 /* =================== 4.5.0 — graph “This note” =================== */
 .sl-g2-node.is-center .sl-g2-page { stroke: var(--sl-blue); stroke-width: 2; fill: var(--sl-blue-soft); transform: scale(1.6); }
-.sl-g2-node.is-center .sl-g2-label { display: inline !important; fill: var(--sl-text); font-weight: 650; font-size: 12px; transform: translateY(8px); }
+.sl-g2-node.is-center .sl-g2-label { display: inline; fill: var(--sl-text); font-weight: 650; font-size: 12px; transform: translateY(8px); }
 body.theme-dark .sl-bulk { background: #3d3d3d; box-shadow: 0 0 0 1px #555, var(--sl-shadow); }
 
 /* =================== 4.5.1 — person badge (Figma-style) =================== */
 /* Avatars are spans with a background image: no theme <img> rule can stretch them. */
 .sl-av { display: inline-block; flex: none; border-radius: 50%; background-color: var(--sl-panel-2); background-size: cover; background-position: center; background-repeat: no-repeat; vertical-align: middle; }
 span.sl-chip.sl-chip-badge {
-	display: inline-flex !important; align-items: center; gap: 0.36em;
+	display: inline-flex; align-items: center; gap: 0.36em;
 	height: auto; max-width: 100%;
-	padding: 0.1em 0.6em 0.1em 0.16em !important; margin: 0 0.2em;
+	padding: 0.1em 0.6em 0.1em 0.16em; margin: 0 0.2em;
 	border-radius: 999px; border: 1px solid var(--sl-line);
 	background: var(--sl-panel); color: var(--sl-text);
 	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
@@ -777,8 +776,8 @@ span.sl-chip.sl-chip-badge {
 	white-space: nowrap; vertical-align: baseline; text-decoration: none;
 }
 span.sl-chip.sl-chip-badge > .sl-av {
-	width: 1.3em !important; height: 1.3em !important; min-width: 1.3em; max-width: 1.3em; max-height: 1.3em;
-	margin: 0 !important; padding: 0 !important; border: 0 !important;
+	width: 1.3em; height: 1.3em; min-width: 1.3em; max-width: 1.3em; max-height: 1.3em;
+	margin: 0; padding: 0; border: 0;
 	align-self: center; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
 }
 span.sl-chip.sl-chip-badge > .sl-chip-label { align-self: baseline; overflow: hidden; text-overflow: ellipsis; }
@@ -787,10 +786,10 @@ span.sl-chip.sl-chip-badge.is-via { background: transparent; border-style: dashe
 body.theme-dark span.sl-chip.sl-chip-badge { box-shadow: none; }
 body.theme-dark span.sl-chip.sl-chip-badge > .sl-av { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }
 /* the badge inside option/result buttons keeps its own look */
-.sl-display-prev .sl-av { width: 16px !important; height: 16px !important; }
+.sl-display-prev .sl-av { width: 16px; height: 16px; }
 
 /* =================== 4.5.1 — Strata Links home layout =================== */
-.workspace-leaf-content[data-type="strata-links-home"] > .view-content.sl-home-host { position: relative; padding: 0 !important; overflow: hidden !important; height: 100%; }
+.workspace-leaf-content[data-type="strata-links-home"] > .view-content.sl-home-host { position: relative; padding: 0; overflow: hidden; height: 100%; }
 .sl-home-host > .sl-home { position: absolute; inset: 0; height: auto; }
 /* Inside the home, the tab already says Items / Review: no big page title above the content. */
 .sl-home-pane .sl-items-page { padding-top: 14px; }
@@ -799,13 +798,13 @@ body.theme-dark span.sl-chip.sl-chip-badge > .sl-av { box-shadow: 0 0 0 1px rgba
 .sl-home-pane .sl-items-page .sl-page-head > .sl-tools { margin-left: auto; }
 .sl-home-pane .sl-wrap-page { padding-top: 16px; }
 .sl-home-pane .sl-wrap-page .sl-page-title { font-size: 17px; margin-top: 0; }
-.sl-home-pane .sl-items-page .sl-page-head:not(:has(.sl-tools > *)) { display: none; }
+.sl-home-pane .sl-items-page .sl-page-head.is-bare { display: none; }
 
 /* =================== 4.6.0 — one chip family: person · project · account =================== */
 span.sl-chip.sl-chip-tag, span.sl-chip.sl-chip-monogram {
-	display: inline-flex !important; align-items: center; gap: 0.36em;
+	display: inline-flex; align-items: center; gap: 0.36em;
 	height: auto; max-width: 100%;
-	padding: 0.1em 0.6em 0.1em 0.16em !important; margin: 0 0.2em;
+	padding: 0.1em 0.6em 0.1em 0.16em; margin: 0 0.2em;
 	border-radius: 999px; border: 1px solid var(--sl-line);
 	background: var(--sl-panel); color: var(--sl-text);
 	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
@@ -823,7 +822,7 @@ body.theme-dark span.sl-chip.sl-chip-tag, body.theme-dark span.sl-chip.sl-chip-m
 span.sl-chip .sl-chip-mono { flex: none; align-self: center; min-width: 1.3em; width: auto; height: 1.3em; padding: 0 0.2em; box-sizing: border-box; border-radius: 0.32em; display: inline-flex; align-items: center; justify-content: center; font-size: 0.62em; font-weight: 700; line-height: 1; letter-spacing: 0.02em; color: #fff; }
 span.sl-chip .sl-chip-mono.is-3 { font-size: 0.56em; letter-spacing: 0; }
 /* Big tiles (tables, inspector, drawer) */
-.sl-tile-tag { background: color-mix(in srgb, var(--sl-tile) 15%, var(--sl-panel)) !important; color: var(--sl-tile); }
+.sl-tile-tag { background: color-mix(in srgb, var(--sl-tile) 15%, var(--sl-panel)); color: var(--sl-tile); }
 .sl-tile-ic { display: inline-flex; }
 .sl-tile-ic svg { width: 100%; height: 100%; display: block; }
 /* Graph: project icon */
@@ -849,7 +848,7 @@ span.sl-chip .sl-chip-mono.is-3 { font-size: 0.56em; letter-spacing: 0; }
 
 /* Onboarding: type select with a visible chevron */
 .sl-qa-type { position: relative; display: inline-flex; }
-.sl-modal .modal-content .sl-qa-type select.dropdown { -webkit-appearance: none; appearance: none; background-image: none !important; padding: 0 30px 0 12px; min-width: 112px; font-weight: 500; cursor: pointer; }
+.sl-modal .modal-content .sl-qa-type select.dropdown { -webkit-appearance: none; appearance: none; background-image: none; padding: 0 30px 0 12px; min-width: 112px; font-weight: 500; cursor: pointer; }
 .sl-qa-chev { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); display: inline-flex; pointer-events: none; color: var(--sl-muted); }
 .sl-qa-chev svg { width: 14px; height: 14px; }
 .sl-qa-type:hover .sl-qa-chev, .sl-qa-type:focus-within .sl-qa-chev { color: var(--sl-text); }
@@ -857,13 +856,13 @@ span.sl-chip .sl-chip-mono.is-3 { font-size: 0.56em; letter-spacing: 0; }
 
 /* Auto-filled links in tables */
 .sl-refs.is-auto { position: relative; }
-.sl-ref.is-auto .sl-chip { border-style: dashed !important; }
+.sl-refs .sl-ref.is-auto span.sl-chip { border-style: dashed; }
 
 /* =================== 4.7.0 =================== */
 /* Project badge: a circle, like the person avatar */
-.sl-chip-ic { border-radius: 50% !important; }
+.sl-chip-ic { border-radius: 50%; }
 .sl-chip-ic svg { width: 0.78em; height: 0.78em; }
-.sl-tile-tag { border-radius: 50% !important; }
+.sl-tile-tag { border-radius: 50%; }
 .sl-g2-pic { fill: currentColor; stroke: none; }
 .sl-g2-node.is-selected .sl-g2-base { stroke: var(--sl-blue); stroke-width: 3; }
 /* Reverse-link columns (read-only) */
