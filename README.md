@@ -27,15 +27,15 @@ No `[[links]]` to type, no folder of stub notes per person, no text rewritten. Y
 
 | | |
 |---|---|
-| 🗂 **Item tables** | People, Projects, Accounts — and any type you create, with your own columns. Stored in the plugin, not as notes. |
-| 🏷 **Badges in your notes** | Names become Figma-style pill badges in Live Preview and Reading view: an avatar for people, a Carbon icon for projects, a 3-letter monogram for accounts. |
-| 🔗 **Linked items bar** | One compact line at the top of each note: everything it mentions, with "+N more", collapsible per note. |
-| 🧭 **Item graph** | An infinite canvas of your items and the notes that connect them — search, filters, minimap, inspector. |
-| ✅ **Names to decide** | First names, shared names and new names are underlined. Decide them inline or from one side panel. |
-| ✨ **Automatic links** | People and projects get their accounts and teammates filled in from the notes they share. |
-| 🧹 **Duplicates & merge** | "Léa M." and "Léa Martin" are spotted and merged in one click; notes follow. |
-| 🕰 **Link past notes** | Scan the notes you wrote before installing, link them in one go, undo anytime. |
-| 🤖 **Local AI (optional)** | A small model running on your computer catches nicknames, initials and names that aren't in your tables yet. |
+|  **Item tables** | People, Projects, Accounts — and any type you create, with your own columns. Stored in the plugin, not as notes. |
+|  **Badges in your notes** | Names become Figma-style pill badges in Live Preview and Reading view: an avatar for people, a Carbon icon for projects, a 3-letter monogram for accounts. |
+|  **Linked items bar** | One compact line at the top of each note: everything it mentions, with "+N more", collapsible per note. |
+|  **Item graph** | An infinite canvas of your items and the notes that connect them — search, filters, minimap, inspector. |
+|  **Names to decide** | First names, shared names and new names are underlined. Decide them inline or from one side panel. |
+|  **Automatic links** | People and projects get their accounts and teammates filled in from the notes they share. |
+|  **Duplicates & merge** | "Léa M." and "Léa Martin" are spotted and merged in one click; notes follow. |
+|  **Link past notes** | Scan the notes you wrote before installing, link them in one go, undo anytime. |
+|  **Local AI (optional)** | A small model running on your computer catches nicknames, initials and names that aren't in your tables yet. |
 
 ---
 
