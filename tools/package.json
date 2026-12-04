@@ -1,0 +1,1 @@
+{ "name": "strata-links-tools", "private": true, "type": "module", "dependencies": { "@carbon/icons": "^11.0.0" } }
