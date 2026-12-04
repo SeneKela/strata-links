@@ -3063,27 +3063,35 @@ class ItemsView extends obsidian_1.ItemView {
         const store = this.store;
         this.plugin.popover.open(anchor.getBoundingClientRect(), (el) => {
             el.addClass("sl-color-pop");
-            el.createDiv({ cls: "sl-pop-q", text: `Design of ${it.name}` });
-            const grid = el.createDiv({ cls: "sl-badge-design-grid", attr: { role: "radiogroup", "aria-label": "Badge design" } });
-            const candidates = Array.from({ length: 6 }, (_, i) => `${it.name}#${Math.random().toString(36).slice(2, 8)}`);
+            el.createDiv({ cls: "sl-pop-q", text: `Pick avatar for ${it.name}` });
+            const scroller = el.createDiv({ cls: "sl-badge-design-scroll" });
+            const grid = scroller.createDiv({ cls: "sl-badge-design-grid", attr: { role: "radiogroup", "aria-label": "Avatar" } });
             const cur = it.seed || it.name;
-            if (!candidates.includes(cur)) candidates[0] = cur;
+            const BATCH = 20;
             const { avatarEl } = require("./avatar");
-            for (const seed of candidates) {
-                const b = grid.createEl("button", { cls: `sl-badge-design-opt${seed === cur ? " is-on" : ""}`, attr: { type: "button", role: "radio", "aria-checked": String(seed === cur), "aria-label": "Badge design option" } });
-                avatarEl(b, seed, 40, undefined, "sl-av");
-                b.addEventListener("click", () => {
-                    store.update(it.id, { seed });
-                    this.plugin.popover.close();
-                });
-            }
+            const addBatch = (includeCurrent) => {
+                const seeds = Array.from({ length: BATCH }, () => `${it.name}#${Math.random().toString(36).slice(2, 8)}`);
+                if (includeCurrent) seeds[0] = cur;
+                const first = grid.children.length;
+                for (const seed of seeds) {
+                    const b = grid.createEl("button", { cls: `sl-badge-design-opt${seed === cur ? " is-on" : ""}`, attr: { type: "button", role: "radio", "aria-checked": String(seed === cur), "aria-label": "Avatar option" } });
+                    avatarEl(b, seed, 40, undefined, "sl-av");
+                    b.addEventListener("click", () => {
+                        store.update(it.id, { seed });
+                        this.plugin.popover.close();
+                    });
+                }
+                return first;
+            };
+            addBatch(true);
             const foot = el.createDiv({ cls: "sl-pop-foot" });
-            const rerollBtn = foot.createEl("button", { cls: "sl-btn is-ghost", text: "Show more", attr: { type: "button" } });
-            rerollBtn.addEventListener("click", () => {
-                this.plugin.popover.close();
-                this.openBadgeDesign(anchor, store.get(it.id) || it);
+            const moreBtn = foot.createEl("button", { cls: "sl-btn is-ghost", text: "Show more", attr: { type: "button" } });
+            moreBtn.addEventListener("click", () => {
+                const first = addBatch(false);
+                const firstNew = grid.children[first];
+                if (firstNew) scroller.scrollTo({ top: firstNew.offsetTop, behavior: "smooth" });
             });
-        }, `badge-design:${it.id}`, { label: `Design of ${it.name}` });
+        }, `badge-design:${it.id}`, { label: `Pick avatar for ${it.name}` });
     }
     openColor(anchor, it) {
         const store = this.store;
@@ -3145,7 +3153,7 @@ class ItemsView extends obsidian_1.ItemView {
         (0, ui_1.itemVisual)(store, vis, it, 64);
         const tools = vis.createDiv({ cls: "sl-tools" });
         if (type.display === "badge") {
-            const b = (0, ui_1.textButton)(tools, "Design", () => this.openBadgeDesign(b, it), "is-ghost");
+            const b = (0, ui_1.textButton)(tools, "Pick Avatar", () => this.openBadgeDesign(b, it), "is-ghost");
         }
         else {
             const b = (0, ui_1.textButton)(tools, type.display === "tag" ? "Icon & color" : "Color", () => this.openColor(b, it), "is-ghost");
