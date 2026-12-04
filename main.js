@@ -931,7 +931,6 @@ class GraphView extends obsidian_1.ItemView {
     get gs() { return this.plugin.state.graph; }
 
     async onOpen() {
-        console.log(LOG, "open");
         this.render();
         this.off = this.plugin.onChange(() => this.schedule(400));
         this.registerEvent(this.app.metadataCache.on("changed", () => this.schedule(1500)));
@@ -960,7 +959,6 @@ class GraphView extends obsidian_1.ItemView {
         const lc = this.leaf && this.leaf.containerEl;
         if (lc && lc.isConnected && !lc.contains(this.containerEl)) {
             lc.appendChild(this.containerEl);
-            console.log(LOG, "re-attached to its tab");
             this.render();
             return;
         }
@@ -1191,7 +1189,6 @@ class GraphView extends obsidian_1.ItemView {
         this.layout(refit || !prev.size);
         this.status(notes.length, nodes.length);
         if (this.pendingFocus) this.focusNode(this.pendingFocus);
-        console.log(LOG, `drawn: ${nodes.length} nodes, ${links.length} links, view ${this.w}×${this.h}`);
     }
 
     draw() {
@@ -6899,7 +6896,6 @@ class HomeView extends obsidian_1.ItemView {
         const lc = this.leaf && this.leaf.containerEl;
         if (lc && lc.isConnected && !lc.contains(this.containerEl)) {
             lc.appendChild(this.containerEl);
-            console.log("[strata-links] home re-attached to its tab");
             this.children[this.tab]?.onResize?.();
         }
         else if (this.containerEl.isConnected && !this.contentEl.querySelector(".sl-home")) this.build();
